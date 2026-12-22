@@ -1,0 +1,441 @@
+{
+  "meta": {
+    "version": "1.0-internal-preview",
+    "is_demo": false,
+    "demo_notice": "内测预览｜数据截至 2026-12-22｜部分为官方转引/待原文确认｜不构成法律意见，以当地最新口径为准",
+    "maintainer": "数据由宠物医院开办地图维护",
+    "last_checked": "2026-12-22",
+    "disclaimer": "只整理公开规定，不构成法律意见，以当地最新官方口径为准。",
+    "data_basis": "江苏省、广东省字段取自《数据/对照表-v1.0.json》（2026-12-22）；北京为原型样例。"
+  },
+  "defaults": {
+    "partner": "demo-jiangsu",
+    "province": "jiangsu"
+  },
+  "partners": {
+    "demo-jiangsu": {
+      "id": "demo-jiangsu",
+      "name": "XX宠物医院设计（江苏预览）",
+      "logo_text": "XX",
+      "logo_path": "",
+      "phone": "",
+      "phone_display": "",
+      "phone_label": "合作方电话（待提供）",
+      "qr_label": "二维码占位",
+      "province_id": "jiangsu",
+      "brand": {
+        "accent": "#0f766e",
+        "accent_dark": "#0b5c57",
+        "navy": "#143747"
+      }
+    },
+    "demo-guangdong": {
+      "id": "demo-guangdong",
+      "name": "XX宠物医院设计（广东预览）",
+      "logo_text": "XX",
+      "logo_path": "",
+      "phone": "",
+      "phone_display": "",
+      "phone_label": "合作方电话（待提供）",
+      "qr_label": "二维码占位",
+      "province_id": "guangdong",
+      "brand": {
+        "accent": "#0f766e",
+        "accent_dark": "#0b5c57",
+        "navy": "#143747"
+      }
+    },
+    "demo": {
+      "id": "demo",
+      "name": "XX宠物医院设计",
+      "logo_text": "XX",
+      "logo_path": "",
+      "phone": "",
+      "phone_display": "",
+      "phone_label": "合作方电话（待提供）",
+      "qr_label": "二维码占位",
+      "province_id": "beijing",
+      "brand": {
+        "accent": "#0f766e",
+        "accent_dark": "#0b5c57",
+        "navy": "#143747"
+      }
+    }
+  },
+  "provinces": {
+    "jiangsu": {
+      "id": "jiangsu",
+      "label": "江苏省",
+      "short_label": "江苏",
+      "preview_badge": "内测预览",
+      "select_hint": "当前仅开放江苏省（内测预览）；其他地区不在本页开放。",
+      "scope_note": "内测预览（江苏）：证据层级＝省级文件但官方转引——苏农办牧〔2022〕12号原文网页及发布日期未直接取得，60/100㎡由常州市农业农村局人大建议答复、苏州工业园区环评公示、连云港市官方咨询答复等官方页面逐字引用；“诊疗区域、不含兼营区域”限定语待省级原文确认；省级未检索到统一承诺时限。",
+      "evidence_level": "省级文件但官方转引",
+      "confidence": "中（数值抽查一致；“诊疗区域、不含兼营”待省级原文确认）",
+      "missing": "苏农办牧〔2022〕12号原文网页及发布日期未直接取得（凭多个官方页面交叉引用）。",
+      "evidence_note": "60/100依据苏农办牧〔2022〕12号，原文网页未直接取得，数值由常州市农业农村局人大答复、苏州工业园区环评公示、连云港市官方答复等官方页面逐字引用；“诊疗区域、不含兼营”仅见于对该文的转引/表述，常州市答复页未出现该限定语。",
+      "last_checked": "2026-12-22",
+      "rules": {
+        "clinic_min_area_m2": 60,
+        "hospital_min_area_m2": 100,
+        "clinic_area_note": "（诊疗区域、不含兼营区域）【“诊疗区域、不含兼营”待省级原文确认】",
+        "hospital_area_note": "（诊疗区域、不含兼营区域）【“诊疗区域、不含兼营”待省级原文确认】",
+        "vet_clinic_min": 1,
+        "vet_hospital_min": 3,
+        "vet_note": "诊所1名以上、动物医院3名以上（2022年国家办法基线；未见加码）。",
+        "distance_from_farms_m": 200,
+        "independent_entrance_required": true,
+        "surgery_only_in_hospital": true,
+        "functional_areas": [
+          "诊疗室",
+          "隔离室",
+          "药房"
+        ],
+        "equipment": [
+          "诊断",
+          "消毒",
+          "冷藏",
+          "常规化验",
+          "污水处理"
+        ],
+        "waste_and_isolation": [
+          "诊疗废弃物暂存处理设施",
+          "染疫或疑似染疫动物隔离控制措施及设施设备"
+        ],
+        "hospital_equipment": "X 光机或 B 超等器械设备",
+        "approval": {
+          "legal_time": "15 个工作日",
+          "legal_time_note": "按国家法定",
+          "promised_time": "",
+          "promised_note": "省级未检索到统一承诺时限",
+          "notice_commitment_time": "",
+          "validity": "国家办法未设有效期/延续，实行年度报告（每年3月底前）；国家2025版电子证照标准（C 0401—2024）载“长期有效”，2025-09-01起启用新证"
+        },
+        "local_extra_note": "苏农办牧〔2022〕12号《关于进一步加强动物诊疗行业管理工作的通知》要求规范场所与布局；面积按诊疗区域计算、不含兼营区域；同时执行国家办法的200米、独立出入口、功能区、设备等要求。诊疗废弃物另按《江苏省动物诊疗废弃物管理规定（试行）》（苏农规〔2025〕2号，2025-05-10施行，有效期2年）管理。面积“诊疗区域、不含兼营区域”限定语待省级原文确认。"
+      },
+      "source_map": {
+        "area": [
+          "js-changzhou",
+          "js-sip",
+          "js-lyg"
+        ],
+        "vets": [
+          "js-national"
+        ],
+        "entrance": [
+          "js-national"
+        ],
+        "surgery": [
+          "js-national"
+        ],
+        "distance": [
+          "js-national"
+        ],
+        "functional": [
+          "js-national"
+        ],
+        "equipment": [
+          "js-national"
+        ],
+        "hospital_equipment": [
+          "js-national"
+        ],
+        "approval": [
+          "js-national"
+        ],
+        "local_extra": [
+          "js-changzhou",
+          "js-sip",
+          "js-lyg",
+          "js-waste",
+          "js-national"
+        ]
+      },
+      "sources": [
+        {
+          "id": "js-changzhou",
+          "title": "关于对常州市十七届人大二次会议代表建议第042号的答复",
+          "publisher": "常州市农业农村局（常州市人民政府网）",
+          "url": "https://www.changzhou.gov.cn/gi_news/865168413496378",
+          "publish_date": "2023"
+        },
+        {
+          "id": "js-sip",
+          "title": "苏州工业园区环评公示文件（引用《关于进一步加强动物诊疗行业管理工作的通知》苏农办牧〔2022〕12号）",
+          "publisher": "苏州工业园区",
+          "url": "http://www.sipac.gov.cn/szdshkjcxq/gonggao/202208/7261e3e704af4d959819176a5c7307d8/files/17ad657b83fc43dca3aa690f74dfd6d6.pdf",
+          "publish_date": "2022-08"
+        },
+        {
+          "id": "js-lyg",
+          "title": "咨询在连云港市区开一家宠物医院需要有什么条件要求和资质要求？（官方答复）",
+          "publisher": "连云港市",
+          "url": "http://www.lianyun.gov.cn/TrueCMS/visitorController/letterView.do?id=b570e855-0ed5-404c-9ab9-242be1918fbe&mailBoxId=30768b78-7829-4e8c-925a-cf0f661aae36&site=lygnyxxw",
+          "publish_date": "未标注"
+        },
+        {
+          "id": "js-waste",
+          "title": "关于印发《江苏省动物诊疗废弃物管理规定（试行）》的通知（苏农规〔2025〕2号）",
+          "publisher": "江苏省农业农村厅",
+          "url": "https://nynct.jiangsu.gov.cn/art/2025/4/7/art_51439_11544527.html",
+          "publish_date": "2025-04-07"
+        },
+        {
+          "id": "js-national",
+          "title": "动物诊疗机构管理办法（农业农村部令2022年第5号）",
+          "publisher": "农业农村部",
+          "url": "https://xmsyj.moa.gov.cn/gzdt/202209/t20220909_6408940.htm",
+          "publish_date": "2022-09-07"
+        }
+      ]
+    },
+    "guangdong": {
+      "id": "guangdong",
+      "label": "广东省",
+      "short_label": "广东",
+      "preview_badge": "内测预览",
+      "select_hint": "当前仅开放广东省（内测预览）；其他地区不在本页开放。",
+      "scope_note": "内测预览（广东）：证据层级＝省级文件但官方转引——粤农109号经深圳市福田区政府在线转载，省厅官网未检索到现行版本或废止公告；“不区分诊所/医院”“不含兼营区域”属推断、待核；现行指南未列有效期/延续，旧办法3年有效期/年检是否仍执行未确认；“手术室单列面积”未见省级明文。",
+      "evidence_level": "省级文件但官方转引",
+      "confidence": "中（“不区分诊所/医院”属据2024年普宁告知书与省级“暂行”办法推断，待核）",
+      "missing": "省级现行有效面积文件只查到“暂行”办法（粤农109号），省厅官网未找到现行版本/废止公告；现行有效期/延续未明确，旧办法3年有效期/年检是否仍执行未确认；动物医院是否另设更高面积未见省级明文；“不含兼营区域”“手术室单列面积”未见省级明文。",
+      "evidence_note": "100㎡依据《广东省动物诊疗许可证管理办法(暂行)》（粤农109号）第八条，原文见深圳市福田区政府在线转载页；2024年普宁市告知书及2026年广州白云区、佛山顺德区、深圳福田区指南均按“使用面积不少于100平方米”执行，审批依据仍列粤农109号。省厅官网未检索到现行版本或废止公告。“不区分诊所/医院”和“不含兼营”属推断。",
+      "last_checked": "2026-12-22",
+      "rules": {
+        "clinic_min_area_m2": 100,
+        "hospital_min_area_m2": 100,
+        "clinic_area_note": "（不区分诊所/医院；《广东省动物诊疗许可证管理办法(暂行)》第八条：动物诊疗营业场所面积不少于100平方米；2026年广东政务服务网广州白云区、佛山市顺德区、深圳市福田区及2024年普宁市指南均按“使用面积不少于100平方米”执行；“不区分诊所/医院”属据2024年普宁告知书推断，待核）",
+        "hospital_area_note": "（未单列动物医院面积，按全省统一营业场所100平方米执行；“不区分诊所/医院”属据2024年普宁告知书推断，待核）",
+        "vet_clinic_min": 1,
+        "vet_hospital_min": 3,
+        "vet_note": "按国家基线：动物诊所1名以上、动物医院3名以上执业兽医师；广东公开指南未见地方加码。",
+        "distance_from_farms_m": 200,
+        "independent_entrance_required": true,
+        "surgery_only_in_hospital": true,
+        "functional_areas": [
+          "候诊室",
+          "诊疗室",
+          "化验室",
+          "手术室",
+          "药房"
+        ],
+        "equipment": [
+          "诊断",
+          "消毒",
+          "冷藏",
+          "常规化验",
+          "污水处理"
+        ],
+        "waste_and_isolation": [
+          "诊疗废弃物暂存处理设施",
+          "染疫或疑似染疫动物隔离控制措施及设施设备"
+        ],
+        "hospital_equipment": "X 光机或 B 超等器械设备",
+        "approval": {
+          "legal_time": "15 个工作日",
+          "legal_time_note": "2022年国家部令；广州市白云区指南同",
+          "promised_time": "1 个工作日",
+          "promised_time_note": "广州市白云区，市级执行口径",
+          "notice_commitment_time": "",
+          "validity": "旧《广东省动物诊疗许可证管理办法(暂行)》（粤农109号）第十八条规定许可证有效期3年、期满前3个月申请换证，第十七条年检——现行省市指南未列有效期/延续，旧办法3年有效期/年检是否仍执行未确认；国家2025版电子证照标准（C 0401—2024）载“长期有效”，2025-09-01起启用新证，但不能当作广东已确认口径"
+        },
+        "local_extra_note": "200米：距畜禽养殖场、屠宰加工场、动物交易场所不少于200米（现行国家2022年部令表述为动物饲养场、动物屠宰加工场所、经营动物的集贸市场）；独立出入口，不得设在居民住宅楼内或者院内，不得与同一建筑物的其他用户共用通道；功能区：独立的候诊室、诊疗室、化验室、手术室、药房（粤农109号第八条，普宁2024年指南继续引用）；兼营宠物用品、宠物食品、宠物美容等项目的，兼营区域与动物诊疗区域分别独立设置；诊疗废弃物/污水/隔离/管理制度按国家部令；放射设备依法经生态环境部门批准；普宁市2024年指南（市级）另列执业兽医师继续教育不少于100小时/年（属该市公开指南内容）。未发现“不含兼营区域”“手术室单列”的省级明文。注：诊所/医院面积均按100平方米执行、不区分诊所/医院——“不区分诊所/医院”属据2024年普宁告知书与省级“暂行”办法推断，待核；省厅官网未检索到现行版本或废止公告。"
+      },
+      "source_map": {
+        "area": [
+          "gd-old-rule",
+          "gd-baiyun",
+          "gd-shunde",
+          "gd-puning",
+          "gd-futian"
+        ],
+        "vets": [
+          "gd-national"
+        ],
+        "entrance": [
+          "gd-puning",
+          "gd-national"
+        ],
+        "surgery": [
+          "gd-national"
+        ],
+        "distance": [
+          "gd-puning",
+          "gd-national"
+        ],
+        "functional": [
+          "gd-old-rule",
+          "gd-puning"
+        ],
+        "equipment": [
+          "gd-national"
+        ],
+        "hospital_equipment": [
+          "gd-national"
+        ],
+        "approval": [
+          "gd-baiyun",
+          "gd-old-rule"
+        ],
+        "local_extra": [
+          "gd-old-rule",
+          "gd-puning",
+          "gd-national"
+        ]
+      },
+      "sources": [
+        {
+          "id": "gd-old-rule",
+          "title": "广东省动物诊疗许可证管理办法(暂行)（文号：广东省农业厅粤农109号）",
+          "publisher": "广东省农业厅（福田政府在线转载）",
+          "url": "https://www.szft.gov.cn/bmxx/qgxj/zcfg/content/post_4308094.html",
+          "publish_date": "2016-11-23（福田政府在线转载页信息提供日期）",
+          "note": "第八条面积100平方米；第十七/十八条年检、3年有效期；第十二条30日核发"
+        },
+        {
+          "id": "gd-baiyun",
+          "title": "动物诊疗许可证核发（广东政务服务网·广州市白云区）",
+          "publisher": "广东政务服务网/广州市白云区农业农村局",
+          "url": "https://www.gdzwfw.gov.cn/portal/v3/guide/11440111007502716C444011704600012",
+          "publish_date": "2026-12-22查阅",
+          "note": "受理条件：使用面积不少于100平方米；法定15个工作日、承诺1个工作日"
+        },
+        {
+          "id": "gd-shunde",
+          "title": "顺德区动物诊疗许可证核发",
+          "publisher": "佛山市人民政府",
+          "url": "https://www.foshan.gov.cn/zsk/?kCode=BSD00009423",
+          "publish_date": "2026-07-14",
+          "note": "面积符合省农业农村厅的规定（不少于一百平方米）"
+        },
+        {
+          "id": "gd-puning",
+          "title": "动物诊疗许可证核发一次性告知书",
+          "publisher": "普宁市人民政府（普宁市农业农村局）",
+          "url": "http://www.puning.gov.cn/zfxxgkmlfg/jyspnsnyncj/gzdt/content/post_868647.html",
+          "publish_date": "2024-07-18",
+          "note": "100平方米；200米；独立出入口；候诊室、诊疗室、化验室、手术室、药房；兼营独立设置；继续教育100小时/年"
+        },
+        {
+          "id": "gd-futian",
+          "title": "动物诊疗许可证核发（广东政务服务网·深圳市福田区）",
+          "publisher": "广东政务服务网/深圳市市场监督管理局福田监管局",
+          "url": "http://www.szft.gov.cn/msfw/zjfw/cjhzth/bsfw/content/post_11720801.html",
+          "publish_date": "2026-12-22查阅",
+          "note": "受理条件：使用面积不少于100平方米"
+        },
+        {
+          "id": "gd-national",
+          "title": "动物诊疗机构管理办法（农业农村部令2022年第5号）",
+          "publisher": "农业农村部",
+          "url": "https://xmsyj.moa.gov.cn/gzdt/202209/t20220909_6408940.htm",
+          "publish_date": "2022-09-07"
+        }
+      ]
+    },
+    "beijing": {
+      "id": "beijing",
+      "label": "北京市",
+      "short_label": "北京",
+      "preview_badge": "北京样例",
+      "select_hint": "当前仅开放北京样例；其他地区不在本页开放。",
+      "scope_note": "北京样例：沿用白标原型中的北京数据（房山区办事指南 + 国家《动物诊疗机构管理办法》）。未按 v1.0 做全省/多渠道核验；许可证有效期未载明；学校/幼儿园/医院等距离条款未单列。",
+      "evidence_level": "样例（原型自带，未纳入 v1.0 证据分级）",
+      "confidence": "样例",
+      "missing": "北京样例沿用原型口径，未按 v1.0 做全省核验；许可证有效期未载明；学校/幼儿园/医院等距离条款未单列。",
+      "last_checked": "2026-12-22",
+      "rules": {
+        "clinic_min_area_m2": 60,
+        "hospital_min_area_m2": 120,
+        "clinic_area_note": "（不含兼营区域）",
+        "hospital_area_note": "（不含兼营区域）",
+        "vet_clinic_min": 1,
+        "vet_hospital_min": 3,
+        "distance_from_farms_m": 200,
+        "independent_entrance_required": true,
+        "surgery_only_in_hospital": true,
+        "functional_areas": [
+          "诊疗室",
+          "隔离室",
+          "药房"
+        ],
+        "equipment": [
+          "诊断",
+          "消毒",
+          "冷藏",
+          "常规化验",
+          "污水处理"
+        ],
+        "waste_and_isolation": [
+          "诊疗废弃物暂存处理设施",
+          "染疫或疑似染疫动物隔离控制措施及设施设备"
+        ],
+        "hospital_equipment": "X 光机或 B 超等器械设备",
+        "approval": {
+          "legal_time": "15 个工作日",
+          "promised_time": "15 个工作日",
+          "notice_commitment_time": "0.5 个工作日",
+          "validity": "样例未载明，需核对"
+        },
+        "local_extra_note": "本次样例未单列学校、幼儿园、医院等距离条款；若选址临近这些场所，请向受理窗口确认是否有额外限制。"
+      },
+      "source_map": {
+        "area": [
+          "bj-guide"
+        ],
+        "vets": [
+          "bj-guide",
+          "moj-regulation"
+        ],
+        "entrance": [
+          "bj-guide",
+          "moj-regulation"
+        ],
+        "surgery": [
+          "moj-regulation",
+          "bj-guide"
+        ],
+        "distance": [
+          "bj-guide",
+          "moj-regulation"
+        ],
+        "functional": [
+          "bj-guide",
+          "moj-regulation"
+        ],
+        "equipment": [
+          "bj-guide",
+          "moj-regulation"
+        ],
+        "hospital_equipment": [
+          "bj-guide",
+          "moj-regulation"
+        ],
+        "approval": [
+          "bj-guide"
+        ],
+        "local_extra": [
+          "bj-guide"
+        ]
+      },
+      "sources": [
+        {
+          "id": "bj-guide",
+          "title": "动物诊疗许可证核发（县级权限）办事指南（北京市房山区）",
+          "publisher": "北京市房山区农业农村局",
+          "url": "https://banshi.beijing.gov.cn/pubtask/task/1/110111000000/a7dfd1a9-4aae-4b0f-a865-165de11ed65e.html",
+          "publish_date": "",
+          "page_version": "2026-01-16"
+        },
+        {
+          "id": "moj-regulation",
+          "title": "《动物诊疗机构管理办法》（2022年修订）",
+          "publisher": "农业农村部",
+          "document_no": "农业农村部令2022年第5号",
+          "url": "https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzbmgz/202305/t20230512_478648.html",
+          "publish_date": "2022-09-07"
+        }
+      ]
+    }
+  }
+}
