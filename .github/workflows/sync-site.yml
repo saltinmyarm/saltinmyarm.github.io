@@ -1,0 +1,39 @@
+name: Sync preview site from pet-hospital-check
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Download site files
+        run: |
+          set -euo pipefail
+          base="https://raw.githubusercontent.com/saltinmyarm/pet-hospital-check/main"
+          mkdir -p data
+          curl -fsSL "$base/index.html" -o index.html
+          curl -fsSL "$base/styles.css" -o styles.css
+          curl -fsSL "$base/app.js" -o app.js
+          curl -fsSL "$base/data/site-data.json" -o data/site-data.json
+          curl -fsSL "$base/README.md" -o README.md
+          curl -fsSL "$base/.nojekyll" -o .nojekyll
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html styles.css app.js data/site-data.json README.md .nojekyll
+          if git diff --cached --quiet; then
+            echo "Already in sync"
+          else
+            git commit -m "chore: sync preview site files from pet-hospital-check"
+            git push
+          fi
