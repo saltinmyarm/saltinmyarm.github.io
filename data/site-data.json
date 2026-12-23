@@ -60,6 +60,86 @@
         "accent_dark": "#0b5c57",
         "navy": "#143747"
       }
+    },
+    "nj-xinsuanpan": {
+      "id": "nj-xinsuanpan",
+      "name": "薪算盘",
+      "logo_text": "薪",
+      "logo_path": "",
+      "phone": "",
+      "phone_display": "",
+      "phone_label": "联系电话",
+      "qr_label": "",
+      "province_id": "jiangsu",
+      "brand": {
+        "accent": "#0f766e",
+        "accent_dark": "#0b5c57",
+        "navy": "#143747"
+      }
+    },
+    "nj-hanxing": {
+      "id": "nj-hanxing",
+      "name": "兽医首选",
+      "logo_text": "兽",
+      "logo_path": "",
+      "phone": "",
+      "phone_display": "",
+      "phone_label": "联系电话",
+      "qr_label": "",
+      "province_id": "jiangsu",
+      "brand": {
+        "accent": "#0f766e",
+        "accent_dark": "#0b5c57",
+        "navy": "#143747"
+      }
+    },
+    "gd-manda": {
+      "id": "gd-manda",
+      "name": "满大装饰",
+      "logo_text": "满",
+      "logo_path": "",
+      "phone": "",
+      "phone_display": "",
+      "phone_label": "联系电话",
+      "qr_label": "",
+      "province_id": "guangdong",
+      "brand": {
+        "accent": "#0f766e",
+        "accent_dark": "#0b5c57",
+        "navy": "#143747"
+      }
+    },
+    "gd-jiway": {
+      "id": "gd-jiway",
+      "name": "皆为医疗",
+      "logo_text": "皆",
+      "logo_path": "",
+      "phone": "",
+      "phone_display": "",
+      "phone_label": "联系电话",
+      "qr_label": "",
+      "province_id": "guangdong",
+      "brand": {
+        "accent": "#0f766e",
+        "accent_dark": "#0b5c57",
+        "navy": "#143747"
+      }
+    },
+    "sz-univet": {
+      "id": "sz-univet",
+      "name": "联合宠物医疗",
+      "logo_text": "联",
+      "logo_path": "",
+      "phone": "",
+      "phone_display": "",
+      "phone_label": "联系电话",
+      "qr_label": "",
+      "province_id": "guangdong",
+      "brand": {
+        "accent": "#0f766e",
+        "accent_dark": "#0b5c57",
+        "navy": "#143747"
+      }
     }
   },
   "provinces": {
