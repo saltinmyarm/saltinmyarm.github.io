@@ -2148,3 +2148,44 @@ select[aria-invalid="true"] {
     grid-template-columns: 1fr;
   }
 }
+
+.cta-actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.cta-actions .btn--ghost {
+  border-color: rgba(255, 255, 255, 0.42);
+  background: transparent;
+  color: #ffffff;
+}
+
+.cta-actions .btn--ghost:hover {
+  border-color: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.cta-card p.copy-status {
+  margin-top: 8px;
+  color: #9fdfd2;
+  font-size: 12px;
+}
+
+.lead-brief {
+  margin: 14px 0 8px;
+  padding: 14px 16px;
+  max-height: 360px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #f7fbfa;
+  color: var(--ink);
+  font-family: "Microsoft YaHei", "PingFang SC", Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

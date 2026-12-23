@@ -2,7 +2,6 @@
   'use strict';
 
   var DATA_FILE = 'data/site-data.json';
-  var STORAGE_KEY = 'pet-hospital-selfcheck:leads:v1';
   var INSTITUTION_LABELS = { clinic: '动物诊所', hospital: '动物医院' };
   var ENTRANCE_LABELS = { yes: '有', no: '没有', unsure: '不确定' };
   var SURGERY_LABELS = { yes: '做', no: '不做', unsure: '不确定' };
@@ -81,6 +80,10 @@
     dom.leadSuccessTitle = document.getElementById('lead-success-title');
     dom.leadSuccessNote = document.getElementById('lead-success-note');
     dom.leadEdit = document.getElementById('lead-edit');
+    dom.copyResultButton = document.getElementById('copy-result');
+    dom.copyResultStatus = document.getElementById('copy-result-status');
+    dom.leadBrief = document.getElementById('lead-brief');
+    dom.leadCopy = document.getElementById('lead-copy');
 
   }
 
@@ -88,7 +91,7 @@
     var remotePromise;
 
     if (window.location.protocol === 'file:') {
-      // file:// 下部分浏览器会拦截 fetch，直接使用内嵌内测预览数据。
+    // file:// 下部分浏览器会拦截 fetch，直接使用内嵌数据。
       return Promise.resolve(readFallbackData());
     }
 
@@ -102,7 +105,7 @@
     return remotePromise
       .then(function (data) {
         if (!isValidData(data)) {
-          throw new Error('内测预览数据格式不完整');
+      throw new Error('数据格式不完整');
         }
         return data;
       })
@@ -114,12 +117,12 @@
   function readFallbackData() {
     var fallbackElement = document.getElementById('site-data-fallback');
     if (!fallbackElement) {
-      throw new Error('没有找到内嵌内测预览数据');
+      throw new Error('没有找到内嵌数据');
     }
 
     var data = JSON.parse(fallbackElement.textContent);
     if (!isValidData(data)) {
-      throw new Error('内嵌内测预览数据格式不完整');
+      throw new Error('内嵌数据格式不完整');
     }
     return data;
   }
@@ -180,7 +183,7 @@
     }
 
     if (!data.provinces[provinceId]) {
-      throw new Error('没有可用的省/市内测预览数据');
+    throw new Error('没有可用的省/市数据');
     }
 
     state.provinceId = provinceId;
@@ -204,7 +207,7 @@
     textAll('[data-partner-qr-label]', String(partner.qr_label || '二维码占位'));
     textAll('[data-partner-monogram]', String(partner.logo_text || 'LOGO'));
 
-    document.title = partnerName + ' · 宠物医院开办条件自查（内测预览）';
+    document.title = partnerName + ' · 宠物医院开办条件自查';
 
     if (phoneDigits) {
       dom.partnerPhoneLink.href = 'tel:' + phoneDigits;
@@ -257,7 +260,7 @@
       '数据截至 2026-12-22｜部分为官方转引/待原文确认｜不构成法律意见，以当地最新口径为准'
     );
 
-    textAll('[data-maintainer]', String(meta.maintainer || '数据由宠物医院开办地图维护'));
+    textAll('[data-maintainer]', String(meta.maintainer || '数据由开院通维护'));
     textAll(
       '[data-disclaimer]',
       String(meta.disclaimer || '只整理公开规定，不构成法律意见，以当地最新官方口径为准。')
@@ -265,8 +268,8 @@
     textAll('[data-last-checked]', lastChecked);
     textAll('[data-province-label]', String(province.label || ''));
     textAll('[data-province-short]', String(province.short_label || province.label || ''));
-    textAll('[data-preview-badge]', String(province.preview_badge || '内测预览'));
-    textAll('[data-preview-notice]', previewNotice.replace(/^内测预览\s*[｜|]\s*/, ''));
+    textAll('[data-preview-badge]', String(province.preview_badge || ''));
+    textAll('[data-preview-notice]', previewNotice);
     textAll(
       '[data-select-hint]',
       String(province.select_hint || ('当前仅开放' + (province.label || '本地') + '。'))
@@ -308,6 +311,12 @@
     dom.leadForm.addEventListener('input', handleLeadEdit);
     dom.leadForm.addEventListener('change', handleLeadEdit);
     dom.leadEdit.addEventListener('click', showLeadFormAgain);
+    if (dom.copyResultButton) {
+      dom.copyResultButton.addEventListener('click', copySelfCheckResult);
+    }
+    if (dom.leadCopy) {
+      dom.leadCopy.addEventListener('click', copyLeadBrief);
+    }
 
     dom.editConditions.addEventListener('click', function () {
       setStep(1);
@@ -578,7 +587,7 @@
     var approvalLead = approvalParts.length > 0
       ? '审批时限：' + approvalParts.join('；') + '。'
       : '办事指南列明的审批时限需核对。';
-    var validityText = String(approval.validity || '内测数据未载明，需核对');
+    var validityText = String(approval.validity || '数据未载明，需核对');
     add(
       'approval',
       '审批时限与许可证有效期',
@@ -890,6 +899,120 @@
     clearErrorSummary(dom.leadErrorSummary);
   }
 
+  function buildSelfCheckSummary(includeAsk) {
+    if (!state.lastResult || !state.lastResult.result) {
+      return '';
+    }
+    var values = state.lastResult.values || {};
+    var result = state.lastResult.result;
+    var lines = [];
+    lines.push('我在' + (state.province.label || '') + '准备开' +
+      (INSTITUTION_LABELS[values.institutionType] || '动物诊疗机构') + '：');
+    lines.push('面积 ' + formatNumber(values.areaM2) + '㎡；执业兽医师 ' + formatNumber(values.vets) +
+      ' 名；独立出入口：' + (ENTRANCE_LABELS[values.entrance] || '—') +
+      '；颅腔、胸腔、腹腔手术：' + (SURGERY_LABELS[values.surgery] || '—') + '。');
+    lines.push('自查结果：' + result.headline + '。');
+    var gaps = [];
+    var checks = [];
+    (result.items || []).forEach(function (item) {
+      if (item.status === 'gap') {
+        gaps.push(item.title);
+      } else if (item.status === 'check') {
+        checks.push(item.title);
+      }
+    });
+    if (gaps.length) {
+      lines.push('还差：' + gaps.join('、') + '。');
+    }
+    if (checks.length) {
+      lines.push('还需核对：' + checks.join('、') + '。');
+    }
+    if (includeAsk !== false) {
+      lines.push('想请' + (state.partner.name || '本地服务商') + '的顾问帮我看一下怎么补齐。');
+    }
+    return lines.join('\n');
+  }
+
+  function buildLeadBrief(record) {
+    return [
+      buildSelfCheckSummary(false),
+      '',
+      '称呼：' + (record.lead.name || '未填'),
+      '城市：' + (record.lead.city || '未填'),
+      '电话：' + (record.lead.phone || '未填'),
+      '微信：' + (record.lead.wechat || '未填'),
+      '计划开店时间：' + (record.lead.openingTime || '未填'),
+      '同意由 ' + record.partnerName + ' 联系我。',
+      '',
+      '页面：' + window.location.href
+    ].join('\n');
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(function () {
+        return true;
+      }).catch(function () {
+        return fallbackCopyText(text);
+      });
+    }
+    return Promise.resolve(fallbackCopyText(text));
+  }
+
+  function fallbackCopyText(text) {
+    try {
+      var area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.top = '-1000px';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(area);
+      return ok;
+    } catch (error) {
+      return false;
+    }
+  }
+
+  function showCopyStatus(message) {
+    if (!dom.copyResultStatus) {
+      return;
+    }
+    dom.copyResultStatus.hidden = false;
+    dom.copyResultStatus.textContent = message;
+    window.setTimeout(function () {
+      dom.copyResultStatus.hidden = true;
+      dom.copyResultStatus.textContent = '';
+    }, 5000);
+  }
+
+  function copySelfCheckResult() {
+    var text = buildSelfCheckSummary(true);
+    if (!text) {
+      showCopyStatus('先完成自查，再复制结果。');
+      return;
+    }
+    copyText(text).then(function (ok) {
+      showCopyStatus(ok ? '已复制。粘贴到微信发给顾问即可。' : '复制失败，请手动选择结果文字复制。');
+    });
+  }
+
+  function copyLeadBrief() {
+    var text = dom.leadBrief ? dom.leadBrief.textContent : '';
+    if (!text) {
+      return;
+    }
+    copyText(text).then(function (ok) {
+      dom.leadSuccessNote.hidden = false;
+      dom.leadSuccessNote.textContent = ok
+        ? '已复制。粘贴到微信发给顾问即可。'
+        : '复制失败，请手动选择上面的文字复制。';
+    });
+  }
+
   function handleLeadSubmit(event) {
     event.preventDefault();
 
@@ -903,18 +1026,16 @@
     }
 
     var record = buildLeadRecord(values);
-    var saved = saveLeadRecord(record);
+    var brief = buildLeadBrief(record);
 
     dom.leadFormBody.hidden = true;
     dom.leadSuccess.hidden = false;
-
-    if (saved) {
-      dom.leadSuccessNote.hidden = true;
-      dom.leadSuccessNote.textContent = '';
-    } else {
-      dom.leadSuccessNote.hidden = false;
-      dom.leadSuccessNote.textContent = '当前浏览器不允许本地存储，本次记录仅在当前页面有效。';
+    if (dom.leadBrief) {
+      dom.leadBrief.textContent = brief;
+      dom.leadBrief.hidden = false;
     }
+    dom.leadSuccessNote.hidden = true;
+    dom.leadSuccessNote.textContent = '';
 
     scrollToElement(dom.leadSuccess);
     dom.leadSuccessTitle.focus({ preventScroll: true });
@@ -967,30 +1088,6 @@
         channel: 'white-label-preview'
       }
     };
-  }
-
-  function saveLeadRecord(record) {
-    try {
-      var raw = window.localStorage.getItem(STORAGE_KEY);
-      var records = [];
-
-      if (raw) {
-        try {
-          var parsed = JSON.parse(raw);
-          if (Array.isArray(parsed)) {
-            records = parsed;
-          }
-        } catch (parseError) {
-          records = [];
-        }
-      }
-
-      records.push(record);
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
-      return true;
-    } catch (storageError) {
-      return false;
-    }
   }
 
   function showLeadFormAgain() {
@@ -1097,7 +1194,7 @@
 
   function handleBootError(error) {
     if (dom.bootError) {
-      dom.bootError.textContent = '内测预览数据加载失败，请刷新重试；若仍无法使用，请通过页面上的联系方式联系合作方。';
+    dom.bootError.textContent = '数据加载失败，请刷新重试；若仍无法使用，请通过页面上的联系方式联系合作方。';
       dom.bootError.hidden = false;
     }
     if (dom.startButton) {
